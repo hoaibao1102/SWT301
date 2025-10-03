@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="42" total="56" passed="14" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-10-03T04:05:57Z" name="ChargingStationSuite" finished-at="2025-10-03T04:05:57Z" duration-ms="272">
+    <groups>
+      <group name="address">
+        <method signature="ChargingStationTest.testChangeAddressNull()[pri:3, instance:com.example.testng.ChargingStationTest@61d01788]" name="testChangeAddressNull" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testChangeAddressSuccess()[pri:1, instance:com.example.testng.ChargingStationTest@61d01788]" name="testChangeAddressSuccess" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testChangeAddressTooShort()[pri:2, instance:com.example.testng.ChargingStationTest@61d01788]" name="testChangeAddressTooShort" class="com.example.testng.ChargingStationTest"/>
+      </group> <!-- address -->
+      <group name="location">
+        <method signature="ChargingStationTest.testInvalidLatitude()[pri:2, instance:com.example.testng.ChargingStationTest@5d39f2d8]" name="testInvalidLatitude" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testInvalidLongitude()[pri:3, instance:com.example.testng.ChargingStationTest@5d39f2d8]" name="testInvalidLongitude" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testValidLocation()[pri:1, instance:com.example.testng.ChargingStationTest@5d39f2d8]" name="testValidLocation" class="com.example.testng.ChargingStationTest"/>
+      </group> <!-- location -->
+      <group name="openhour">
+        <method signature="ChargingStationTest.testIsOpenAtAfterClose()[pri:3, instance:com.example.testng.ChargingStationTest@4e868ef5]" name="testIsOpenAtAfterClose" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testIsOpenAtBeforeOpen()[pri:2, instance:com.example.testng.ChargingStationTest@4e868ef5]" name="testIsOpenAtBeforeOpen" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testIsOpenAtInsideHours()[pri:1, instance:com.example.testng.ChargingStationTest@4e868ef5]" name="testIsOpenAtInsideHours" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testIsOpenAtInvalidFormat()[pri:4, instance:com.example.testng.ChargingStationTest@4e868ef5]" name="testIsOpenAtInvalidFormat" class="com.example.testng.ChargingStationTest"/>
+      </group> <!-- openhour -->
+      <group name="status">
+        <method signature="ChargingStationTest.testUpdateStatusInvalid()[pri:2, instance:com.example.testng.ChargingStationTest@5eccd3b9]" name="testUpdateStatusInvalid" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testUpdateStatusValid()[pri:1, instance:com.example.testng.ChargingStationTest@5eccd3b9]" name="testUpdateStatusValid" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testIsActiveFalse()[pri:4, instance:com.example.testng.ChargingStationTest@5eccd3b9]" name="testIsActiveFalse" class="com.example.testng.ChargingStationTest"/>
+        <method signature="ChargingStationTest.testIsActiveTrue()[pri:3, instance:com.example.testng.ChargingStationTest@5eccd3b9]" name="testIsActiveTrue" class="com.example.testng.ChargingStationTest"/>
+      </group> <!-- status -->
+    </groups>
+    <test started-at="2025-10-03T04:05:57Z" name="StatusGroupTests" finished-at="2025-10-03T04:05:57Z" duration-ms="124">
+      <class name="com.example.testng.ChargingStationTest">
+        <test-method signature="testUpdateStatusValid()[pri:1, instance:com.example.testng.ChargingStationTest@5eccd3b9]" started-at="2025-10-03T04:05:57Z" name="testUpdateStatusValid" finished-at="2025-10-03T04:05:57Z" duration-ms="47" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testUpdateStatusValid -->
+        <test-method signature="testUpdateStatusInvalid()[pri:2, instance:com.example.testng.ChargingStationTest@5eccd3b9]" started-at="2025-10-03T04:05:57Z" name="testUpdateStatusInvalid" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testUpdateStatusInvalid -->
+        <test-method signature="testIsActiveTrue()[pri:3, instance:com.example.testng.ChargingStationTest@5eccd3b9]" started-at="2025-10-03T04:05:57Z" name="testIsActiveTrue" finished-at="2025-10-03T04:05:57Z" depends-on-methods="com.example.testng.ChargingStationTest.testUpdateStatusValid" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsActiveTrue -->
+        <test-method signature="testIsActiveFalse()[pri:4, instance:com.example.testng.ChargingStationTest@5eccd3b9]" started-at="2025-10-03T04:05:57Z" name="testIsActiveFalse" finished-at="2025-10-03T04:05:57Z" depends-on-methods="com.example.testng.ChargingStationTest.testUpdateStatusValid" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsActiveFalse -->
+      </class> <!-- com.example.testng.ChargingStationTest -->
+    </test> <!-- StatusGroupTests -->
+    <test started-at="2025-10-03T04:05:57Z" name="AddressGroupTests" finished-at="2025-10-03T04:05:57Z" duration-ms="12">
+      <class name="com.example.testng.ChargingStationTest">
+        <test-method signature="testChangeAddressTooShort()[pri:2, instance:com.example.testng.ChargingStationTest@61d01788]" started-at="2025-10-03T04:05:57Z" name="testChangeAddressTooShort" finished-at="2025-10-03T04:05:57Z" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testChangeAddressTooShort -->
+        <test-method signature="testChangeAddressSuccess()[pri:1, instance:com.example.testng.ChargingStationTest@61d01788]" started-at="2025-10-03T04:05:57Z" name="testChangeAddressSuccess" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testChangeAddressSuccess -->
+        <test-method signature="testChangeAddressNull()[pri:3, instance:com.example.testng.ChargingStationTest@61d01788]" started-at="2025-10-03T04:05:57Z" name="testChangeAddressNull" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testChangeAddressNull -->
+      </class> <!-- com.example.testng.ChargingStationTest -->
+    </test> <!-- AddressGroupTests -->
+    <test started-at="2025-10-03T04:05:57Z" name="LocationGroupTests" finished-at="2025-10-03T04:05:57Z" duration-ms="19">
+      <class name="com.example.testng.ChargingStationTest">
+        <test-method signature="testValidLocation()[pri:1, instance:com.example.testng.ChargingStationTest@5d39f2d8]" started-at="2025-10-03T04:05:57Z" name="testValidLocation" finished-at="2025-10-03T04:05:57Z" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testValidLocation -->
+        <test-method signature="testInvalidLatitude()[pri:2, instance:com.example.testng.ChargingStationTest@5d39f2d8]" started-at="2025-10-03T04:05:57Z" name="testInvalidLatitude" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testInvalidLatitude -->
+        <test-method signature="testInvalidLongitude()[pri:3, instance:com.example.testng.ChargingStationTest@5d39f2d8]" started-at="2025-10-03T04:05:57Z" name="testInvalidLongitude" finished-at="2025-10-03T04:05:57Z" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testInvalidLongitude -->
+      </class> <!-- com.example.testng.ChargingStationTest -->
+    </test> <!-- LocationGroupTests -->
+    <test started-at="2025-10-03T04:05:57Z" name="OpenHourGroupTests" finished-at="2025-10-03T04:05:57Z" duration-ms="30">
+      <class name="com.example.testng.ChargingStationTest">
+        <test-method signature="testIsOpenAtInsideHours()[pri:1, instance:com.example.testng.ChargingStationTest@4e868ef5]" started-at="2025-10-03T04:05:57Z" name="testIsOpenAtInsideHours" finished-at="2025-10-03T04:05:57Z" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsOpenAtInsideHours -->
+        <test-method signature="testIsOpenAtBeforeOpen()[pri:2, instance:com.example.testng.ChargingStationTest@4e868ef5]" started-at="2025-10-03T04:05:57Z" name="testIsOpenAtBeforeOpen" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsOpenAtBeforeOpen -->
+        <test-method signature="testIsOpenAtAfterClose()[pri:3, instance:com.example.testng.ChargingStationTest@4e868ef5]" started-at="2025-10-03T04:05:57Z" name="testIsOpenAtAfterClose" finished-at="2025-10-03T04:05:57Z" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsOpenAtAfterClose -->
+        <test-method signature="testIsOpenAtInvalidFormat()[pri:4, instance:com.example.testng.ChargingStationTest@4e868ef5]" started-at="2025-10-03T04:05:57Z" name="testIsOpenAtInvalidFormat" finished-at="2025-10-03T04:05:57Z" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testIsOpenAtInvalidFormat -->
+      </class> <!-- com.example.testng.ChargingStationTest -->
+    </test> <!-- OpenHourGroupTests -->
+  </suite> <!-- ChargingStationSuite -->
+</testng-results>

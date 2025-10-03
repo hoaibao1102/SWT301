@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChargingStation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">testng</a> &gt; <a href="index.source.html" class="el_package">com.example.testng</a> &gt; <span class="el_source">ChargingStation.java</span></div><h1>ChargingStation.java</h1><pre class="source lang-java linenums">package com.example.testng;
+
+public class ChargingStation {
+    private long stationId;
+    private String stationName;
+    private String address;
+    private double latitude;
+    private double longitude;
+    private String operatingHours; // &quot;08-20&quot;
+    private String status; // ACTIVE, INACTIVE, MAINTENANCE
+
+<span class="fc" id="L12">    public ChargingStation(long stationId, String stationName, String address,</span>
+            double latitude, double longitude, String operatingHours) {
+<span class="fc" id="L14">        this.stationId = stationId;</span>
+<span class="fc" id="L15">        this.stationName = stationName;</span>
+<span class="fc" id="L16">        this.address = address;</span>
+<span class="fc" id="L17">        this.latitude = latitude;</span>
+<span class="fc" id="L18">        this.longitude = longitude;</span>
+<span class="fc" id="L19">        this.operatingHours = operatingHours;</span>
+<span class="fc" id="L20">        this.status = &quot;ACTIVE&quot;;</span>
+<span class="fc" id="L21">    }</span>
+
+    // ---------------- 5 Business Methods ----------------
+
+    // 1. Cập nhật trạng thái
+    public boolean updateStatus(String newStatus) {
+<span class="pc bpc" id="L27" title="2 of 4 branches missed.">        if (newStatus == null || newStatus.isEmpty()) {</span>
+<span class="nc" id="L28">            return false;</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        } else if (newStatus.equalsIgnoreCase(&quot;ACTIVE&quot;)) {</span>
+<span class="fc" id="L30">            this.status = &quot;ACTIVE&quot;;</span>
+<span class="fc" id="L31">            return true;</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        } else if (newStatus.equalsIgnoreCase(&quot;INACTIVE&quot;)) {</span>
+<span class="fc" id="L33">            this.status = &quot;INACTIVE&quot;;</span>
+<span class="fc" id="L34">            return true;</span>
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        } else if (newStatus.equalsIgnoreCase(&quot;MAINTENANCE&quot;)) {</span>
+<span class="nc" id="L36">            this.status = &quot;MAINTENANCE&quot;;</span>
+<span class="nc" id="L37">            return true;</span>
+        } else {
+<span class="fc" id="L39">            return false;</span>
+        }
+    }
+
+    // 2. Kiểm tra hoạt động
+    public boolean isActive() {
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">        if (status == null) {</span>
+<span class="nc" id="L46">            return false;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        } else if (status.equals(&quot;ACTIVE&quot;)) {</span>
+<span class="fc" id="L48">            return true;</span>
+        } else {
+<span class="fc" id="L50">            return false;</span>
+        }
+    }
+
+    // 3. Đổi địa chỉ
+    public String changeAddress(String newAddress) {
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (newAddress == null) {</span>
+<span class="fc" id="L57">            return &quot;Địa chỉ không được null&quot;;</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        } else if (newAddress.isEmpty()) {</span>
+<span class="nc" id="L59">            return &quot;Địa chỉ rỗng&quot;;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        } else if (newAddress.length() &lt; 5) {</span>
+<span class="fc" id="L61">            return &quot;Địa chỉ quá ngắn&quot;;</span>
+        } else {
+<span class="fc" id="L63">            this.address = newAddress;</span>
+<span class="fc" id="L64">            return &quot;Địa chỉ cập nhật thành công&quot;;</span>
+        }
+    }
+
+    // 4. Kiểm tra vị trí
+    public boolean isValidLocation() {
+<span class="pc bpc" id="L70" title="1 of 4 branches missed.">        if (latitude &lt; -90 || latitude &gt; 90) {</span>
+<span class="fc" id="L71">            return false;</span>
+<span class="pc bpc" id="L72" title="1 of 4 branches missed.">        } else if (longitude &lt; -180 || longitude &gt; 180) {</span>
+<span class="fc" id="L73">            return false;</span>
+        } else {
+<span class="fc" id="L75">            return true;</span>
+        }
+    }
+
+    // 5. Kiểm tra giờ hoạt động
+    public boolean isOpenAt(int hour) {
+<span class="pc bpc" id="L81" title="2 of 4 branches missed.">        if (operatingHours == null || operatingHours.isEmpty()) {</span>
+<span class="nc" id="L82">            return false;</span>
+        }
+<span class="fc" id="L84">        String[] parts = operatingHours.split(&quot;-&quot;);</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (parts.length != 2) {</span>
+<span class="fc" id="L86">            return false;</span>
+        }
+        try {
+<span class="fc" id="L89">            int openHour = Integer.parseInt(parts[0]);</span>
+<span class="fc" id="L90">            int closeHour = Integer.parseInt(parts[1]);</span>
+
+<span class="pc bpc" id="L92" title="2 of 4 branches missed.">            if (hour &lt; 0 || hour &gt; 23) {</span>
+<span class="nc" id="L93">                return false;</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">            } else if (hour &lt; openHour) {</span>
+<span class="fc" id="L95">                return false;</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">            } else if (hour &gt; closeHour) {</span>
+<span class="fc" id="L97">                return false;</span>
+            } else {
+<span class="fc" id="L99">                return true;</span>
+            }
+<span class="nc" id="L101">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L102">            return false;</span>
+        }
+    }
+
+    // Getter
+    public String getStatus() {
+<span class="fc" id="L108">        return status;</span>
+    }
+
+    public String getAddress() {
+<span class="fc" id="L112">        return address;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
